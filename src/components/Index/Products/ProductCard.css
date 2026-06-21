@@ -1,0 +1,288 @@
+.product-card {
+  background-color: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  width: 327px;
+  height: auto;
+  min-height: auto;
+  position: relative;
+  border: 1px solid var(--gray-100);
+}
+
+.product-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-container {
+  height: 260px;
+  width: 260px;
+  overflow: hidden;
+  margin: 20px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-content {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: white;
+}
+
+.product-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2F2F2F;
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.product-recipe {
+  min-height: 21px;
+  margin-top: 4px;
+}
+
+.recipe-loading {
+  font-size: 0.875rem;
+  color: #767676;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recipe-content {
+  font-size: 0.875rem;
+}
+
+.recipe-ingredients {
+  display: inline;
+  color: #767676;
+}
+
+.recipe-ingredient {
+  display: inline;
+  font-size: 0.875rem;
+  color: #767676;
+}
+
+.recipe-ingredient::after {
+  content: ", ";
+}
+
+.recipe-ingredient:last-child::after {
+  content: "";
+}
+
+.recipe-more {
+  display: inline;
+  color: #9CA3AF;
+  font-size: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+.spinner-small {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 103, 0, 0.2);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.size-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin: 15px 0;
+}
+
+.size-btn {
+  padding: 8px 12px;
+  border: 1px solid #E5E7EB;
+  background-color: #F9F9F9;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #767676;
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.size-btn:hover {
+  border-color: var(--gradient-start);
+  color: var(--gradient-start);
+}
+
+.size-btn.active {
+  background: linear-gradient(90deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  color: white;
+  border: none;
+}
+
+.product-footer-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0 0 10px 0;
+  border-top: none;
+}
+
+.price-section {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.product-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.product-weight {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: #767676;
+}
+
+.add-to-cart-btn {
+  padding: 10px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  white-space: nowrap;
+  border-radius: 3rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: linear-gradient(90deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  color: white;
+}
+
+.add-to-cart-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(255, 103, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .product-card {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .product-image-container {
+    width: 220px;
+    height: 220px;
+    margin: 15px auto;
+  }
+  .product-title {
+    font-size: 1.1rem;
+  }
+  .product-footer-compact {
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .add-to-cart-btn {
+    width: 100%;
+  }
+  .price-section {
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .product-price {
+    font-size: 1.3rem;
+  }
+  .size-selector {
+    margin: 10px 0;
+    gap: 0.35rem;
+  }
+  .size-btn {
+    padding: 8px 5px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-card {
+    width: 100%;
+    max-width: 280px;
+  }
+  .product-image-container {
+    width: 220px;
+    height: 220px;
+  }
+  .product-title {
+    font-size: 1.1rem;
+  }
+  .size-btn {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+  .product-price {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .product-image-container {
+    width: 240px;
+    height: 240px;
+    margin: 15px auto;
+  }
+  .product-title {
+    font-size: 1rem;
+  }
+  .recipe-ingredient,
+  .recipe-loading {
+    font-size: 0.8rem;
+  }
+  .size-selector {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .size-btn {
+    padding: 8px 5px;
+    font-size: 0.75rem;
+  }
+  .product-footer-compact {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .price-section {
+    justify-content: center;
+  }
+  .product-price {
+    font-size: 1.2rem;
+  }
+  .add-to-cart-btn {
+    width: 100%;
+    padding: 8px 16px;
+  }
+}

@@ -1,0 +1,825 @@
+/* ============================================================
+   OrdersPage.css  —  заказы (админка)
+   Префикс ord- для полной изоляции от пользовательского CSS
+   ============================================================ */
+
+/* ---------- page shell ------------------------------------ */
+.ord-page {
+  padding-bottom: 40px;
+}
+
+/* ---------- page header ----------------------------------- */
+.ord-page-header {
+  padding: 0 30px 16px;
+}
+
+.ord-page-header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary, #111);
+}
+
+.ord-page-header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* ---------- table card ------------------------------------ */
+.ord-table-card {
+  background: var(--bg-card, #fff);
+  border-radius: 14px;
+  border: 1px solid var(--border, #e2e5ea);
+  box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,.06));
+  margin: 0 30px;
+  overflow: hidden;
+}
+
+/* ---------- filter bar ------------------------------------ */
+.ord-filter-bar {
+  display: flex;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ord-filter-bar .ord-input {
+  max-width: 250px;
+}
+
+.ord-filter-bar .ord-select {
+  max-width: 200px;
+}
+
+/* ---------- inputs (scoped) ------------------------------- */
+.ord-input,
+.ord-select {
+  padding: 8px 12px;
+  border: 1px solid var(--input-border, #e0e0e0);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: var(--bg-input, #fff);
+  color: var(--text-primary, #111);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ord-input:focus,
+.ord-select:focus {
+  outline: none;
+  border-color: var(--accent, #5c6bc0);
+  box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.12);
+}
+
+/* ---------- buttons --------------------------------------- */
+.ord-btn-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--border, #e2e5ea);
+  border-radius: 10px;
+  background: var(--bg-card, #fff);
+  color: var(--text-secondary, #6b7280);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.ord-btn-refresh:hover {
+  background: var(--bg-hover, #f3f4f6);
+  border-color: #d1d5db;
+  color: var(--text-primary, #111);
+}
+
+.ord-icon-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.ord-icon-btn:hover {
+  background: var(--bg-hover, #f3f4f6);
+}
+
+.ord-icon-btn:active {
+  transform: scale(0.92);
+}
+
+/* ---------- table ----------------------------------------- */
+.ord-table-wrap {
+  overflow-x: auto;
+}
+
+.ord-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ord-table th {
+  text-align: left;
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+  white-space: nowrap;
+}
+
+.ord-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text-primary, #111);
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+  vertical-align: middle;
+}
+
+.ord-table tbody tr {
+  transition: background 0.15s;
+}
+
+.ord-table tbody tr:hover {
+  background: var(--bg-hover, #f9fafb);
+}
+
+.ord-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ord-table--empty td {
+  text-align: center;
+  padding: 40px 18px;
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+}
+
+/* table cells */
+.ord-id-cell {
+  font-weight: 700;
+  color: var(--text-primary, #111);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+}
+
+.ord-amount-cell {
+  font-weight: 700;
+  color: var(--text-primary, #111);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.ord-name-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.ord-name {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.ord-address {
+  font-size: 13px;
+  color: var(--text-secondary, #6b7280);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* ---------- status select in table ------------------------ */
+.ord-status-select {
+  max-width: 180px;
+  padding: 6px 32px 6px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  background-color: var(--bg-input, #fff);
+  border: 1px solid var(--input-border, #e0e0e0);
+  color: var(--text-primary, #111);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+.ord-status-select:hover {
+  border-color: var(--accent, #5c6bc0);
+}
+
+.ord-status-select:focus {
+  outline: none;
+  border-color: var(--accent, #5c6bc0);
+  box-shadow: 0 0 0 2px var(--accent-light, #ede7f6);
+}
+
+.ord-status-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ord-status-select.saving {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ---------- status badges --------------------------------- */
+.ord-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.ord-badge-blue {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.ord-badge-yellow {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.ord-badge-orange {
+  background: #FFEDD5;
+  color: #9A3412;
+}
+
+.ord-badge-green {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.ord-badge-red {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.ord-badge-gray {
+  background: #F3F4F6;
+  color: #4B5563;
+}
+
+[data-theme="dark"] .ord-badge-blue {
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .ord-badge-yellow {
+  background: #451a03;
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .ord-badge-orange {
+  background: #431407;
+  color: #fdba74;
+}
+
+[data-theme="dark"] .ord-badge-green {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .ord-badge-red {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .ord-badge-gray {
+  background: #1f2937;
+  color: #9ca3af;
+}
+
+/* ---------- modal overlay --------------------------------- */
+.ord-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: ord-fadeIn 0.2s ease-out;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+@keyframes ord-fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ord-slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ---------- modal content --------------------------------- */
+.ord-modal-content {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  width: 560px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: ord-slideUp 0.25s ease-out;
+  position: relative;
+}
+
+.ord-modal-wide {
+  width: 680px;
+}
+
+/* scrollbar */
+.ord-modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ord-modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ord-modal-content::-webkit-scrollbar-thumb {
+  background: var(--border, #e2e5ea);
+  border-radius: 3px;
+}
+
+.ord-modal-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary, #6b7280);
+}
+
+/* ---------- modal header ---------------------------------- */
+.ord-modal-header {
+  padding: 24px 28px 0;
+}
+
+.ord-modal-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary, #111);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ord-subtitle {
+  color: var(--text-secondary, #6b7280);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* close button */
+.ord-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--bg-hover, #f3f4f6);
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary, #6b7280);
+  font-size: 18px;
+  transition: background 0.2s, color 0.2s;
+  z-index: 10;
+}
+
+.ord-close-btn:hover {
+  background: var(--border, #e2e5ea);
+  color: var(--text-primary, #111);
+}
+
+/* ---------- client info grid ------------------------------ */
+.ord-client-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border, #e2e5ea);
+}
+
+.ord-field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.ord-field-value {
+  font-size: 15px;
+  color: var(--text-primary, #111);
+  font-weight: 500;
+}
+
+/* ---------- items list (view mode) ------------------------ */
+.ord-items-section {
+  padding: 0 28px;
+}
+
+.ord-items-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-top: 20px;
+  margin-bottom: 12px;
+}
+
+.ord-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+}
+
+.ord-item-row:last-child {
+  border-bottom: none;
+}
+
+.ord-item-name {
+  font-weight: 500;
+  color: var(--text-primary, #111);
+  font-size: 14px;
+}
+
+.ord-item-details {
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+  margin-top: 2px;
+}
+
+.ord-item-price {
+  font-weight: 600;
+  color: var(--text-primary, #111);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ---------- total footer ---------------------------------- */
+.ord-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  margin-top: 8px;
+  border-top: 2px solid var(--border, #e2e5ea);
+}
+
+.ord-total-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary, #111);
+}
+
+.ord-total-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent, #5c6bc0);
+}
+
+/* ---------- modal actions --------------------------------- */
+.ord-modal-actions {
+  padding: 16px 28px 24px;
+}
+
+.ord-btn-flex {
+  display: flex;
+  gap: 12px;
+}
+
+/* action buttons */
+.ord-btn-edit {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent, #5c6bc0);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ord-btn-edit:hover {
+  background: var(--accent-hover, #3f51b5);
+}
+
+.ord-btn-submit {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent, #5c6bc0);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ord-btn-submit:hover:not(:disabled) {
+  background: var(--accent-hover, #3f51b5);
+}
+
+.ord-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ord-btn-cancel {
+  padding: 10px 20px;
+  border: 1px solid var(--input-border, #ddd);
+  border-radius: 10px;
+  background: var(--bg-card, #fff);
+  color: var(--text-secondary, #555);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.ord-btn-cancel:hover:not(:disabled) {
+  background: var(--bg-hover, #f5f5f5);
+  border-color: #ccc;
+}
+
+.ord-btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- edit mode form -------------------------------- */
+.ord-edit-section {
+  padding: 0 28px;
+  margin-top: 20px;
+}
+
+.ord-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.ord-edit-field:last-child {
+  margin-bottom: 0;
+}
+
+.ord-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #555);
+  margin-bottom: 4px;
+}
+
+.ord-form-input {
+  max-width: none !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* ---------- editable items list --------------------------- */
+.ord-edit-items {
+  border: 1px solid var(--border, #e2e5ea);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.ord-edit-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.ord-edit-item-row:last-child {
+  border-bottom: none;
+}
+
+.ord-edit-item-row.ord-removed {
+  opacity: 0.4;
+  background: var(--bg-hover, #f3f4f6);
+}
+
+.ord-edit-item-row.ord-removed .ord-edit-item-name {
+  text-decoration: line-through;
+  color: var(--text-secondary, #6b7280);
+}
+
+.ord-edit-item-row.ord-removed .ord-edit-item-price-each {
+  text-decoration: line-through;
+}
+
+.ord-edit-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ord-edit-item-name {
+  font-weight: 500;
+  color: var(--text-primary, #111);
+  font-size: 14px;
+}
+
+.ord-edit-item-price-each {
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.ord-edit-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* quantity control */
+.ord-qty-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--input-border, #e0e0e0);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-input, #fff);
+}
+
+.ord-qty-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #111);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.ord-qty-btn:hover:not(:disabled) {
+  background: var(--bg-hover, #f3f4f6);
+}
+
+.ord-qty-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ord-qty-value {
+  width: 36px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary, #111);
+  border-left: 1px solid var(--border-light, #eef0f4);
+  border-right: 1px solid var(--border-light, #eef0f4);
+  padding: 4px 0;
+  background: var(--bg-card, #fff);
+}
+
+/* item total */
+.ord-edit-item-total {
+  font-weight: 700;
+  color: var(--text-primary, #111);
+  font-size: 14px;
+  min-width: 80px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* remove item button */
+.ord-remove-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border, #e2e5ea);
+  border-radius: 6px;
+  background: var(--bg-card, #fff);
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.ord-remove-btn:hover {
+  border-color: #e53935;
+  color: #e53935;
+  background: #fef2f2;
+}
+
+[data-theme="dark"] .ord-remove-btn:hover {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.ord-remove-btn.ord-active {
+  border-color: #f59e0b;
+  color: #f59e0b;
+  background: var(--bg-hover, #f3f4f6);
+}
+
+/* ---------- loading --------------------------------------- */
+.ord-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  font-size: 16px;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* ---------- responsive ------------------------------------ */
+@media (max-width: 768px) {
+  .ord-modal-content {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    animation: none;
+  }
+
+  .ord-modal-wide {
+    width: 100%;
+  }
+
+  .ord-client-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ord-filter-bar {
+    padding: 12px 16px;
+  }
+
+  .ord-filter-bar .ord-input,
+  .ord-filter-bar .ord-select {
+    max-width: 100%;
+  }
+
+  .ord-edit-item-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ord-edit-item-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .ord-table-card {
+    margin: 0 16px;
+  }
+
+  .ord-page-header {
+    padding: 0 16px 16px;
+  }
+}

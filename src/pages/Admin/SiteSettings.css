@@ -1,0 +1,233 @@
+/* ============================================================
+   SiteSettings.css  —  настройки системы (админка)
+   Префикс ss- для полной изоляции
+   Поддержка тёмной темы
+   ============================================================ */
+
+/* ---------- page shell ------------------------------------ */
+.ss-page {
+  padding-bottom: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- header --------------------------------------- */
+.ss-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0 30px 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ss-header-text h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.ss-header-text p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin: 0;
+}
+
+.ss-save-btn {
+  padding: 12px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.ss-save-btn:hover {
+  background: var(--accent-hover);
+}
+
+.ss-save-btn--loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---------- alerts --------------------------------------- */
+.ss-alert {
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin: 0 30px 24px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.ss-alert--success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.ss-alert--error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+[data-theme="dark"] .ss-alert--success {
+  background: #064e3b;
+  color: #6ee7b7;
+  border-color: #10b981;
+}
+
+[data-theme="dark"] .ss-alert--error {
+  background: #7f1d1d;
+  color: #fca5a5;
+  border-color: #ef4444;
+}
+
+/* ---------- grid of cards -------------------------------- */
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 20px;
+  padding: 0 30px;
+}
+
+/* ---------- card ----------------------------------------- */
+.ss-card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ss-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* card header */
+.ss-card-title {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+}
+
+.ss-card-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.ss-card-title h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* card body */
+.ss-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* form elements */
+.ss-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ss-form-group--full {
+  grid-column: 1 / -1;
+}
+
+.ss-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ss-input {
+  background: var(--bg-input);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ss-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.ss-input--time {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ss-input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ss-unit {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* loading */
+.ss-loading {
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .ss-grid {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+  .ss-header {
+    padding: 0 16px 20px;
+  }
+  .ss-alert {
+    margin: 0 16px 20px;
+  }
+}

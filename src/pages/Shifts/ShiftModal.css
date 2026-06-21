@@ -1,0 +1,414 @@
+/* ============================================================
+   ShiftModal.css  —  create / edit shift modal + generate modal
+   Все классы с префиксом sm- для изоляции от user-side CSS
+   ============================================================ */
+
+/* ---------- overlay ---------------------------------------- */
+.sm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: sm-fadeIn 0.15s ease-out;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+@keyframes sm-fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- dialog card ------------------------------------ */
+.sm-dialog {
+  background: #fff;
+  border-radius: 20px;
+  width: 520px;
+  max-width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: sm-slideUp 0.2s ease-out;
+  overflow: hidden;
+}
+
+@keyframes sm-slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ---------- header ----------------------------------------- */
+.sm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f5;
+  flex-shrink: 0;
+}
+
+.sm-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+
+.sm-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.15s;
+  line-height: 1;
+}
+
+.sm-close:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+/* ---------- body ------------------------------------------- */
+.sm-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ---------- form fields ------------------------------------ */
+.sm-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sm-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+.sm-label .sm-required {
+  color: #e53935;
+}
+
+.sm-input {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fff;
+  color: #111;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sm-input:focus {
+  border-color: #5c6bc0;
+  box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.1);
+}
+
+.sm-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+/* ---- staff selection -------------------------------------- */
+.sm-staff-selection {
+  margin-top: 4px;
+}
+
+.sm-staff-selection__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sm-staff-selection__head > .sm-label {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: #111;
+}
+
+.sm-staff-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  background: #5c6bc0;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0 6px;
+  margin-left: 8px;
+}
+
+/* Ряд: фильтры ролей + поиск */
+.sm-staff-selection__filters-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.sm-role-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.sm-role-filter-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #555;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sm-role-filter-btn:hover {
+  background: #f5f5f5;
+}
+
+.sm-role-filter-btn.active {
+  background: #5c6bc0;
+  color: #fff;
+  border-color: #5c6bc0;
+}
+
+.sm-staff-search {
+  padding: 6px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  width: 140px;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+  background: #fff;
+  color: #111;
+}
+
+.sm-staff-search:focus {
+  border-color: #5c6bc0;
+}
+
+/* ---- staff list ------------------------------------------- */
+.sm-staff-list {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+}
+
+.sm-staff-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sm-staff-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sm-staff-list::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.sm-staff-loading,
+.sm-staff-empty {
+  text-align: center;
+  padding: 24px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+/* ---- staff item ------------------------------------------- */
+.sm-staff-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.sm-staff-item:hover {
+  background: #f8f8fc;
+}
+
+.sm-staff-item--active {
+  background: #ede7f6;
+  border-color: #b39ddb;
+}
+
+.sm-staff-item__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #78909c, #b0bec5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.sm-staff-item--active .sm-staff-item__avatar {
+  background: linear-gradient(135deg, #5c6bc0, #7c4dff);
+}
+
+.sm-staff-item__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.sm-staff-item__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-staff-item__role {
+  font-size: 11px;
+  color: #999;
+}
+
+.sm-staff-item__check {
+  font-size: 16px;
+  color: #5c6bc0;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.sm-staff-item__check.visible {
+  opacity: 1;
+}
+
+.sm-staff-item__remove {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #aaa;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sm-staff-item__remove:hover {
+  color: #e53935;
+  background: rgba(229, 57, 53, 0.08);
+}
+
+/* ---------- footer ----------------------------------------- */
+.sm-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #f0f0f5;
+  flex-shrink: 0;
+}
+
+.sm-btn-cancel {
+  padding: 10px 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: #555;
+  font-weight: 500;
+}
+
+.sm-btn-cancel:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.sm-btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sm-btn-submit {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #5c6bc0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.sm-btn-submit:hover {
+  background: #3f51b5;
+}
+
+.sm-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- responsive ------------------------------------- */
+@media (max-width: 600px) {
+  .sm-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sm-staff-search {
+    width: 100%;
+  }
+}

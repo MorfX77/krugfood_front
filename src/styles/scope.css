@@ -1,0 +1,50 @@
+/* =====================================================
+   Разделение CSS-зон
+   ===================================================== */
+
+.client-app {
+  min-height: 100vh;
+}
+
+.admin-app {
+  min-height: 100vh;
+}
+
+/* =====================================================
+   Базовая защита админки от клиентских глобальных стилей
+   ===================================================== */
+
+.admin-app,
+.admin-app * {
+  box-sizing: border-box;
+}
+
+.admin-app {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color: #111827;
+}
+
+/* Инпуты админки */
+.admin-app input,
+.admin-app textarea,
+.admin-app select {
+  font-family: inherit;
+}
+
+/* Кнопки админки */
+.admin-app button {
+  font-family: inherit;
+}
+
+/* =====================================================
+   Базовая зона клиента
+   ===================================================== */
+
+.client-app,
+.client-app * {
+  box-sizing: border-box;
+}
+
+.client-app {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}

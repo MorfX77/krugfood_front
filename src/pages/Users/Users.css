@@ -1,0 +1,383 @@
+/* ============================================================
+   Users.css  —  пользователи (админка)
+   Префикс us- для полной изоляции от пользовательского CSS
+   ============================================================ */
+
+/* ---------- page shell ------------------------------------ */
+.us-page {
+  padding-bottom: 40px;
+}
+
+/* ---------- page header ----------------------------------- */
+.us-header {
+  padding: 0 30px 16px;
+}
+
+.us-header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary, #111);
+}
+
+.us-header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* ---------- metrics strip — плашки ролей ------------------ */
+.us-metrics-strip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0 30px 24px;
+  padding: 12px 24px;
+  background: var(--bg-card, #fff);
+  border-radius: 12px;
+  border: 1px solid var(--border, #e2e5ea);
+  box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,.06));
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.us-metric-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.us-metric-item:not(:last-child) {
+  padding-right: 20px;
+  margin-right: 20px;
+  border-right: 1px solid var(--border, #e2e5ea);
+}
+
+/* цветной кружок-индикатор роли */
+.us-metric-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.us-metric-dot--admin    { background: #3B82F6; }
+.us-metric-dot--courier  { background: #8B5CF6; }
+.us-metric-dot--cook     { background: #F59E0B; }
+.us-metric-dot--client   { background: #10B981; }
+.us-metric-dot--default  { background: #6B7280; }
+
+.us-metric-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary, #111);
+  line-height: 1.1;
+}
+
+.us-metric-label {
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* ---------- table card ------------------------------------ */
+.us-table-card {
+  background: var(--bg-card, #fff);
+  border-radius: 14px;
+  border: 1px solid var(--border, #e2e5ea);
+  box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,.06));
+  margin: 0 30px;
+  overflow: hidden;
+}
+
+/* ---------- filter bar ------------------------------------ */
+.us-filter-bar {
+  display: flex;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.us-filter-input {
+  max-width: 280px;
+  padding: 8px 12px;
+  border: 1px solid var(--input-border, #e0e0e0);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: var(--bg-input, #fff);
+  color: var(--text-primary, #111);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.us-filter-input:focus {
+  outline: none;
+  border-color: var(--accent, #5c6bc0);
+  box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.12);
+}
+
+.us-filter-select {
+  max-width: 180px;
+  padding: 8px 32px 8px 12px;
+  border: 1px solid var(--input-border, #e0e0e0);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--bg-input, #fff);
+  color: var(--text-primary, #111);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+.us-filter-select:focus {
+  outline: none;
+  border-color: var(--accent, #5c6bc0);
+}
+
+.us-filter-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-secondary, #6b7280);
+  white-space: nowrap;
+}
+
+/* ---------- table ----------------------------------------- */
+.us-table-wrap {
+  overflow-x: auto;
+}
+
+.us-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.us-table th {
+  text-align: left;
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+  white-space: nowrap;
+}
+
+.us-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text-primary, #111);
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+  vertical-align: middle;
+}
+
+.us-table tbody tr {
+  transition: background 0.15s;
+}
+
+.us-table tbody tr:hover {
+  background: var(--bg-hover, #f9fafb);
+}
+
+.us-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.us-table--empty td {
+  text-align: center;
+  padding: 40px 18px;
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+}
+
+.us-table tbody tr.us-row--loading td {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---------- cells ----------------------------------------- */
+.us-user-name {
+  font-weight: 500;
+  color: var(--text-primary, #111);
+}
+
+.us-bonus {
+  font-weight: 600;
+  color: var(--text-primary, #111);
+}
+
+/* ---------- role badge & select --------------------------- */
+.us-role-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.us-role-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.us-role-badge--admin   { background: #DBEAFE; color: #1E40AF; }
+.us-role-badge--courier { background: #EDE9FE; color: #5B21B6; }
+.us-role-badge--cook    { background: #FEF3C7; color: #92400E; }
+.us-role-badge--client  { background: #D1FAE5; color: #065F46; }
+.us-role-badge--default { background: #F3F4F6; color: #4B5563; }
+
+[data-theme="dark"] .us-role-badge--admin   { background: #1e3a5f; color: #93c5fd; }
+[data-theme="dark"] .us-role-badge--courier { background: #3b1f7e; color: #c4b5fd; }
+[data-theme="dark"] .us-role-badge--cook    { background: #451a03; color: #fcd34d; }
+[data-theme="dark"] .us-role-badge--client  { background: #064e3b; color: #6ee7b7; }
+[data-theme="dark"] .us-role-badge--default { background: #1f2937; color: #9ca3af; }
+
+.us-role-select {
+  background: var(--bg-input, #fff);
+  border: 1px solid var(--input-border, #e0e0e0);
+  border-radius: 6px;
+  padding: 3px 22px 3px 6px;
+  font-size: 11px;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, opacity 0.2s;
+  min-width: 0;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 3px center;
+  background-size: 12px;
+}
+
+.us-role-select:hover {
+  border-color: var(--accent, #5c6bc0);
+  color: var(--text-primary, #111);
+}
+
+.us-role-select:focus {
+  border-color: var(--accent, #5c6bc0);
+  box-shadow: 0 0 0 2px rgba(92, 107, 192, 0.15);
+}
+
+.us-role-select:disabled {
+  opacity: 0.4;
+  cursor: wait;
+}
+
+.us-role-spinner {
+  font-size: 14px;
+  animation: us-spin 1s linear infinite;
+}
+
+@keyframes us-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ---------- action buttons -------------------------------- */
+.us-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.us-action-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.us-action-btn:hover {
+  background: var(--bg-hover, #f3f4f6);
+}
+
+.us-action-btn:active {
+  transform: scale(0.92);
+}
+
+.us-action-btn--del:hover {
+  background: #fef2f2;
+}
+
+/* ---------- loading --------------------------------------- */
+.us-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.us-loading__spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border, #e2e5ea);
+  border-top-color: var(--accent, #5c6bc0);
+  border-radius: 50%;
+  animation: us-spin 1s linear infinite;
+}
+
+/* ---------- responsive ------------------------------------ */
+@media (max-width: 768px) {
+  .us-metrics-strip {
+    margin: 0 16px 20px;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .us-metric-item:not(:last-child) {
+    padding-right: 0;
+    margin-right: 0;
+    border-right: none;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border, #e2e5ea);
+  }
+
+  .us-table-card {
+    margin: 0 16px;
+  }
+
+  .us-header {
+    padding: 0 16px 16px;
+  }
+
+  .us-filter-bar {
+    padding: 12px 16px;
+  }
+
+  .us-filter-input,
+  .us-filter-select {
+    max-width: 100%;
+  }
+
+  .us-filter-count {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+}

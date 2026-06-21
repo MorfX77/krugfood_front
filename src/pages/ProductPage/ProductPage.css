@@ -1,0 +1,531 @@
+.product-page {
+  max-width: 1280px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  background: white;
+  border-radius: 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.product-page-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.product-page-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+}
+
+.product-page-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.4rem;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 3rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.product-page-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.product-page-breadcrumb {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.product-page-breadcrumb-current {
+  color: #ff6700;
+  font-weight: 700;
+  cursor: default;
+}
+
+.product-page-breadcrumb-separator {
+  color: #d1d5db;
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+.product-page-image-container {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2rem;
+  overflow: hidden;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f0f0f0;
+  position: relative;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+}
+
+.product-page-image-wrapper {
+  width: 85%;
+  height: 85%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px -10px rgba(0, 0, 0, 0.15));
+}
+
+.product-page-size-indicator {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.25rem;
+  border-radius: 3rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 103, 0, 0.15);
+  z-index: 2;
+}
+
+.product-page-size-indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.product-page-size-indicator-dot.active {
+  background: #ff6700;
+  transform: scale(1.3);
+  box-shadow: 0 0 0 3px rgba(255, 103, 0, 0.2);
+}
+
+.product-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.product-page-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.product-page-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff4d4d, #ff8c4d);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 1rem;
+  border-radius: 2.5rem;
+  box-shadow: 0 4px 12px rgba(255, 77, 77, 0.25);
+  -webkit-text-fill-color: white;
+}
+
+.product-page-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #6b7280;
+  margin: 0;
+}
+
+.product-page-recipe {
+  background: linear-gradient(135deg, #fffaf5 0%, #ffffff 100%);
+  padding: 1.5rem 1.75rem;
+  border-radius: 1.5rem;
+  border-left: 5px solid #ff6700;
+  box-shadow: 0 8px 20px -8px rgba(255, 103, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-page-recipe-label {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ff6700;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.product-page-recipe-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.product-page-recipe-ingredient {
+  display: inline-block;
+  background: white;
+  padding: 0.35rem 1.25rem;
+  border-radius: 3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4b5563;
+  box-shadow: 0 3px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #ffebe0;
+}
+
+.product-page-section-label {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.product-page-size-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.product-page-size-btn {
+  flex: 1;
+  min-width: 110px;
+  padding: 1.1rem 0.5rem;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-page-size-btn.active {
+  background: linear-gradient(135deg, #ff6700, #fa2d35);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -8px rgba(255, 103, 0, 0.3);
+}
+
+.product-page-size-btn-text {
+  font-weight: 800;
+  font-size: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.product-page-size-btn-price {
+  font-size: 1rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.product-page-size-btn-weight {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.product-page-toppings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.product-page-toppings-count {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ff6700;
+  background: #fff2e5;
+  padding: 0.35rem 1rem;
+  border-radius: 2rem;
+}
+
+.product-page-toppings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.9rem;
+}
+
+.product-page-topping-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.2rem;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 3rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: 'Inter', sans-serif;
+  gap: 0.5rem;
+}
+
+.product-page-topping-btn.selected {
+  background: linear-gradient(135deg, #ff6700, #fa2d35);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 10px 20px -8px rgba(255, 103, 0, 0.3);
+}
+
+.product-page-topping-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.product-page-topping-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.product-page-topping-price {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.product-page-topping-icon {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.product-page-footer-compact {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid #f0f0f0;
+}
+
+.product-page-price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.product-page-price-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.product-page-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6700, #fa2d35);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+.product-page-weight {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.product-page-toppings-summary {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  background: #f9fafb;
+  padding: 0.4rem 1rem;
+  border-radius: 2rem;
+}
+
+.product-page-toppings-summary-price {
+  font-weight: 700;
+  color: #ff6700;
+}
+
+.product-page-add-to-cart-btn {
+  padding: 1rem 2.8rem !important;
+  border-radius: 3.5rem !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+  min-width: 200px;
+  border: none !important;
+  cursor: pointer;
+  transition: all 0.3s ease !important;
+  background: linear-gradient(135deg, #ff6700, #fa2d35) !important;
+  color: white !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 15px 25px -8px rgba(255, 103, 0, 0.3);
+}
+
+.product-page .loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 450px;
+  gap: 1.25rem;
+  color: #6b7280;
+}
+
+.product-page .spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 103, 0, 0.1);
+  border-top-color: #ff6700;
+  border-right-color: #fa2d35;
+  border-radius: 50%;
+  animation: product-spin 0.9s infinite;
+}
+
+.spinner-small {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255, 103, 0, 0.1);
+  border-top-color: #ff6700;
+  border-right-color: #fa2d35;
+  border-radius: 50%;
+  animation: product-spin 0.9s infinite;
+}
+
+@keyframes product-spin {
+  to { transform: rotate(360deg); }
+}
+
+.product-page .empty-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  color: #9ca3af;
+}
+
+.product-page .empty-state-icon {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  animation: product-float 4s ease-in-out infinite;
+}
+
+@keyframes product-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (max-width: 768px) {
+  .product-page {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .product-page-main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .product-page-title {
+    font-size: 2rem;
+  }
+  
+  .product-page-size-buttons {
+    flex-direction: column;
+  }
+  
+  .product-page-size-btn {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.9rem 1.5rem;
+  }
+  
+  .product-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .product-page-footer-compact {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .product-page-price-section {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .product-page-add-to-cart-btn {
+    width: 100%;
+    min-width: unset;
+  }
+  
+  .product-page-toppings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-page-title {
+    font-size: 1.75rem;
+  }
+  
+  .product-page-price {
+    font-size: 2rem;
+  }
+}

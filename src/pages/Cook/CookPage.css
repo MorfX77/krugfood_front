@@ -1,0 +1,479 @@
+:root {
+  --bg-page: #FFF5EB;
+  --bg-card: #FFFFFF;
+  --border: #E5E7EB;
+  --border-light: #F3F4F6;
+  --accent: #FF6700;
+  --accent-light: #FFF1E6;
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-hover: 0 8px 24px rgba(0,0,0,0.08);
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --warning: #F97316;
+}
+
+.cook-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+.cook-loading, .cook-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: var(--text-secondary);
+  gap: 1rem;
+}
+
+.cook-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--border);
+}
+
+.cook-tab {
+  padding: 0.75rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  background: var(--bg-card);
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cook-tab.active {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(255, 103, 0, 0.3);
+}
+
+.cook-tab:hover:not(.active) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cook-content {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.inventory-panel {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 0;
+  overflow: hidden;
+}
+
+.inventory-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.inventory-header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.inventory-header p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.inventory-section {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.inventory-section:last-child {
+  border-bottom: none;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.badge {
+  background: var(--accent);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.inventory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inventory-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.inventory-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.item-info h3 {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.item-info p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.item-stock span {
+  font-weight: 800;
+  font-size: 18px;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 2rem;
+}
+
+.orders-panel {
+  background: transparent;
+}
+
+.orders-panel h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.order-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  transition: all 0.2s;
+}
+
+.order-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.order-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 15px 0;
+}
+
+.order-status-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.order-card-header h2 {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.order-card-items {
+  margin-bottom: 16px;
+}
+
+.order-card-items p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.grouped-item {
+  background: var(--border-light);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.item-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recipe-btn {
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--accent);
+  transition: all 0.2s;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recipe-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.recipe-popup {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease, max-height 0.4s ease;
+}
+
+.recipe-popup.show {
+  opacity: 1;
+  max-height: 300px;
+  margin-top: 12px;
+  padding: 12px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.order-card .gradient-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px !important;
+  border-radius: 40px !important;
+}
+
+.order-detail {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.back-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 8px 20px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.detail-info p {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.detail-actions {
+  margin: 24px 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.detail-actions .gradient-btn {
+  padding: 12px 24px !important;
+  border-radius: 40px !important;
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--border-light);
+  border-radius: 12px;
+  border-left: 4px solid var(--accent);
+}
+
+.item-number {
+  background: var(--accent);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.item-content h3 {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.item-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.error-message {
+  color: var(--error-text);
+  font-weight: 500;
+}
+
+.expiration-warning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.expiration-warning.expired {
+  color: var(--error-text);
+}
+
+.expiration-warning.expiring-soon {
+  color: var(--warning);
+}
+
+.gradient-button {
+  background: var(--accent);
+  border: none;
+  width: 100%;
+  height: auto;
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gradient-button-status {
+  background: var(--accent);
+  border: none;
+  width: auto;
+  height: auto;
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gradient-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(255, 103, 0, 0.3);
+}
+
+.gradient-btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+  .cook-content {
+    padding: 20px;
+  }
+  .orders-grid {
+    grid-template-columns: 1fr;
+  }
+  .cook-tab {
+    padding: 0.5rem 1rem;
+    font-size: 14px;
+  }
+  .detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

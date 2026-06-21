@@ -1,0 +1,357 @@
+/* ============================================================
+   ProductPreviewCard.css — preview 1:1 под реальный ProductCard
+   Стили заскоуплены через .ppc-preview-shell
+   ============================================================ */
+
+.ppc-preview-shell {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Чтобы preview не ломал глобальные стили страницы */
+.ppc-preview-shell * {
+  box-sizing: border-box;
+}
+
+.ppc-preview-shell .gradient-btn,
+.ppc-preview-shell .add-to-cart-btn {
+  background: linear-gradient(90deg, #ff6700 0%, #fa2d35 100%) !important;
+  color: white !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+  font-weight: 600 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.ppc-preview-shell .gradient-btn:disabled,
+.ppc-preview-shell .add-to-cart-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Реальная карточка */
+
+.ppc-preview-shell .product-card {
+  background-color: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  width: 327px;
+  height: auto;
+  min-height: auto;
+  position: relative;
+  border: 1px solid #f3f4f6;
+}
+
+.ppc-preview-shell .product-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.ppc-preview-shell .product-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ppc-preview-shell .product-image-container {
+  height: 260px;
+  width: 260px;
+  overflow: hidden;
+  margin: 20px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ppc-preview-shell .product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ppc-image-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top left, #fff5ef 0%, #f7f8fb 45%, #eef1f6 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.ppc-image-placeholder svg {
+  opacity: 0.45;
+}
+
+.ppc-preview-shell .product-content {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: white;
+}
+
+.ppc-preview-shell .product-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2f2f2f;
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.ppc-preview-shell .product-recipe {
+  min-height: 21px;
+  margin-top: 4px;
+}
+
+.ppc-preview-shell .recipe-content {
+  font-size: 0.875rem;
+}
+
+.ppc-preview-shell .recipe-ingredients {
+  display: inline;
+  color: #767676;
+}
+
+.ppc-preview-shell .recipe-ingredient {
+  display: inline;
+  font-size: 0.875rem;
+  color: #767676;
+}
+
+.ppc-preview-shell .recipe-ingredient::after {
+  content: ", ";
+}
+
+.ppc-preview-shell .recipe-ingredient:last-of-type::after {
+  content: "";
+}
+
+.ppc-preview-shell .recipe-more {
+  display: inline;
+  color: #9ca3af;
+  font-size: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+.ppc-preview-shell .size-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin: 15px 0;
+}
+
+.ppc-preview-shell .size-btn {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  background-color: #f9f9f9;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #767676;
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ppc-preview-shell .size-btn:hover {
+  border-color: #ff6700;
+  color: #ff6700;
+}
+
+.ppc-preview-shell .size-btn.active {
+  background: linear-gradient(90deg, #ff6700 0%, #fa2d35 100%);
+  color: white;
+  border: none;
+}
+
+.ppc-preview-shell .size-btn-text {
+  white-space: nowrap;
+}
+
+.ppc-preview-shell .product-footer-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0 0 10px 0;
+  border-top: none;
+}
+
+.ppc-preview-shell .price-section {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.ppc-preview-shell .product-price {
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff6700 0%, #fa2d35 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ppc-preview-shell .product-weight {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 0.875rem;
+  color: #767676;
+}
+
+.ppc-preview-shell .add-to-cart-btn {
+  padding: 10px 20px;
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  white-space: nowrap;
+  border-radius: 3rem;
+  border: none;
+  cursor: default;
+  transition: all 0.2s ease;
+  background: linear-gradient(90deg, #ff6700 0%, #fa2d35 100%);
+  color: white;
+}
+
+.ppc-preview-shell .add-to-cart-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(255, 103, 0, 0.3);
+}
+
+/* Адаптив как у карточки */
+
+@media (max-width: 768px) {
+  .ppc-preview-shell .product-card {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .ppc-preview-shell .product-image-container {
+    width: 220px;
+    height: 220px;
+    margin: 15px auto;
+  }
+
+  .ppc-preview-shell .product-title {
+    font-size: 1.1rem;
+  }
+
+  .ppc-preview-shell .product-footer-compact {
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .ppc-preview-shell .add-to-cart-btn {
+    width: 100%;
+  }
+
+  .ppc-preview-shell .price-section {
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .ppc-preview-shell .product-price {
+    font-size: 1.3rem;
+  }
+
+  .ppc-preview-shell .size-selector {
+    margin: 10px 0;
+    gap: 0.35rem;
+  }
+
+  .ppc-preview-shell .size-btn {
+    padding: 8px 5px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ppc-preview-shell .product-card {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .ppc-preview-shell .product-image-container {
+    width: 220px;
+    height: 220px;
+  }
+
+  .ppc-preview-shell .product-title {
+    font-size: 1.1rem;
+  }
+
+  .ppc-preview-shell .size-btn {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .ppc-preview-shell .product-price {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ppc-preview-shell .product-card {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .ppc-preview-shell .product-image-container {
+    width: 240px;
+    height: 240px;
+    margin: 15px auto;
+  }
+
+  .ppc-preview-shell .product-title {
+    font-size: 1rem;
+  }
+
+  .ppc-preview-shell .recipe-ingredient {
+    font-size: 0.8rem;
+  }
+
+  .ppc-preview-shell .size-selector {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .ppc-preview-shell .size-btn {
+    padding: 8px 5px;
+    font-size: 0.75rem;
+  }
+
+  .ppc-preview-shell .product-footer-compact {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .ppc-preview-shell .price-section {
+    justify-content: center;
+  }
+
+  .ppc-preview-shell .product-price {
+    font-size: 1.2rem;
+  }
+
+  .ppc-preview-shell .add-to-cart-btn {
+    width: 100%;
+    padding: 8px 16px;
+  }
+}

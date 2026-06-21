@@ -1,0 +1,687 @@
+/* ============================================================
+   Stats.css  —  analytics dashboard
+   Все классы с префиксом st- (page), sc- (cards), ch- (charts)
+   для изоляции от пользовательского CSS
+   ============================================================ */
+
+/* ---------- page shell ------------------------------------ */
+.st-page {
+  padding-bottom: 40px;
+}
+
+.st-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0 30px 20px;
+}
+
+.st-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary, #111);
+}
+
+.st-header__subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* period selector */
+.st-period-toggle {
+  display: flex;
+  background: var(--bg-card, #fff);
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,.08));
+  border: 1px solid var(--border, #e2e5ea);
+}
+
+.st-period-btn {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.st-period-btn:hover {
+  color: var(--text-primary, #111);
+}
+
+.st-period-btn--active {
+  background: var(--accent, #5c6bc0);
+  color: #fff !important;
+}
+
+/* export controls */
+.st-export-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card, #fff);
+  padding: 8px 15px;
+  border-radius: 12px;
+  box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,.08));
+  border: 1px solid var(--border, #e2e5ea);
+}
+
+.st-export-bar .st-date-input {
+  padding: 5px 10px;
+  border: 1px solid var(--input-border, #e0e0e0);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  width: 140px;
+  transition: border-color 0.2s;
+  background: #fff;
+  color: #111;
+}
+
+.st-export-bar .st-date-input:focus {
+  outline: none;
+  border-color: var(--accent, #5c6bc0);
+}
+
+.st-export-bar .st-export-sep {
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+}
+
+.st-export-btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent, #5c6bc0);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.st-export-btn:hover {
+  background: var(--accent-hover, #3f51b5);
+}
+
+/* loading */
+.st-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.st-loading__spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border, #e2e5ea);
+  border-top-color: var(--accent, #5c6bc0);
+  border-radius: 50%;
+  animation: st-spin 1s linear infinite;
+}
+
+@keyframes st-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   MAIN STAT CARDS  —  новый дизайн, без градиентных полосок
+   ============================================================ */
+
+.st-main-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0 30px 24px;
+}
+
+/* ---- карточка метрики ---- */
+.st-metric {
+  position: relative;
+  background: var(--bg-card, #fff);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,.08));
+  border: 1px solid var(--border, #e2e5ea);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.st-metric:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* цветной акцент — маленький квадратик в верхнем левом углу */
+.st-metric__accent {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+/* полупрозрачный watermark-иконка в правом нижнем углу */
+.st-metric__watermark {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* лейбл сверху */
+.st-metric__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #6b7280);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* главное число */
+.st-metric__value {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text-primary, #111);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* контекстный бейдж снизу */
+.st-metric__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-hover, #f3f4f6);
+  color: var(--text-secondary, #6b7280);
+}
+
+/* цветовые варианты */
+.st-metric--blue .st-metric__accent  { background: #3B82F6; }
+.st-metric--blue .st-metric__watermark { color: #3B82F6; }
+
+.st-metric--green .st-metric__accent  { background: #10B981; }
+.st-metric--green .st-metric__watermark { color: #10B981; }
+
+.st-metric--purple .st-metric__accent  { background: #8B5CF6; }
+.st-metric--purple .st-metric__watermark { color: #8B5CF6; }
+
+.st-metric--orange .st-metric__accent  { background: #F59E0B; }
+.st-metric--orange .st-metric__watermark { color: #F59E0B; }
+
+/* ============================================================
+   CHARTS GRID
+   ============================================================ */
+.st-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 0 30px 24px;
+}
+
+/* chart card */
+.st-chart {
+  background: var(--bg-card, #fff);
+  border-radius: 14px;
+  box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,.08));
+  border: 1px solid var(--border, #e2e5ea);
+  overflow: hidden;
+}
+
+.st-chart__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-light, #eef0f4);
+}
+
+.st-chart__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary, #111);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-chart__title svg {
+  width: 20px;
+  height: 20px;
+  color: #6366f1;
+}
+
+.st-chart__total {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent, #5c6bc0);
+}
+
+.st-chart__subtitle {
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.st-chart__body {
+  padding: 22px;
+}
+
+/* ============================================================
+   BAR CHART  (revenue by day)
+   ============================================================ */
+.ch-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 200px;
+  gap: 8px;
+}
+
+.ch-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.ch-bar-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+  margin-bottom: 6px;
+}
+
+.ch-bar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 40px;
+  background: var(--border-light, #eef0f4);
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.ch-bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--accent, #5c6bc0), #60A5FA);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.5s ease;
+  min-height: 4px;
+}
+
+.ch-bar-day {
+  font-size: 11px;
+  color: var(--text-secondary, #6b7280);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.ch-bar-count {
+  font-size: 10px;
+  color: var(--text-secondary, #6b7280);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   DONUT CHART
+   ============================================================ */
+.ch-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ch-donut {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+}
+
+.ch-donut svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.ch-donut__seg {
+  transition: stroke-dasharray 0.5s ease;
+}
+
+.ch-donut__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.ch-donut__num {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary, #111);
+  line-height: 1;
+}
+
+.ch-donut__lbl {
+  font-size: 11px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.ch-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.ch-donut-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ch-donut-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ch-donut-legend__name {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.ch-donut-legend__val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #111);
+}
+
+/* ============================================================
+   TOP PRODUCTS
+   ============================================================ */
+.ch-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ch-product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ch-product-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-light, #ede7f6);
+  color: var(--accent, #5c6bc0);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ch-product-row:nth-child(1) .ch-product-rank {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.ch-product-row:nth-child(2) .ch-product-rank {
+  background: #E5E7EB;
+  color: #6B7280;
+}
+
+.ch-product-row:nth-child(3) .ch-product-rank {
+  background: #FED7AA;
+  color: #C2410C;
+}
+
+[data-theme="dark"] .ch-product-row:nth-child(1) .ch-product-rank {
+  background: #78350f;
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .ch-product-row:nth-child(2) .ch-product-rank {
+  background: #374151;
+  color: #9ca3af;
+}
+
+[data-theme="dark"] .ch-product-row:nth-child(3) .ch-product-rank {
+  background: #7c2d12;
+  color: #fdba74;
+}
+
+.ch-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ch-product-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary, #111);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch-product-stats {
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.ch-product-bar-wrap {
+  width: 80px;
+  height: 6px;
+  background: var(--border-light, #eef0f4);
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ch-product-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--stat-green, #10b981), #34D399);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+/* ============================================================
+   HOURS CHART
+   ============================================================ */
+.ch-hours-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 140px;
+  gap: 6px;
+}
+
+.ch-hour-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.ch-hour-fill {
+  width: 100%;
+  max-width: 24px;
+  background: var(--border, #e2e5ea);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.5s ease, background 0.3s;
+  margin-top: auto;
+  min-height: 4px;
+}
+
+.ch-hour-col--peak .ch-hour-fill {
+  background: linear-gradient(180deg, #F59E0B, #FBBF24);
+}
+
+.ch-hour-col:hover .ch-hour-fill {
+  background: var(--accent, #5c6bc0);
+}
+
+.ch-hour-label {
+  font-size: 10px;
+  color: var(--text-secondary, #6b7280);
+  margin-top: 6px;
+}
+
+.ch-hour-col--peak .ch-hour-label {
+  color: #F59E0B;
+  font-weight: 600;
+}
+
+/* ============================================================
+   SECONDARY METRICS  (small cards)
+   ============================================================ */
+.st-secondary-cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  padding: 0 30px;
+}
+
+.st-mini {
+  background: var(--bg-card, #fff);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,.08));
+  border: 1px solid var(--border, #e2e5ea);
+  transition: transform 0.2s;
+}
+
+.st-mini:hover {
+  transform: translateY(-2px);
+}
+
+.st-mini__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg-hover, #f3f4f6);
+  flex-shrink: 0;
+}
+
+.st-mini__icon svg {
+  width: 18px;
+  height: 18px;
+  color: #6366f1;
+}
+
+.st-mini__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.st-mini__value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary, #111);
+  line-height: 1.2;
+}
+
+.st-mini__label {
+  font-size: 11px;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1200px) {
+  .st-main-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .st-secondary-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .st-charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ch-donut-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ch-donut {
+    align-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .st-main-cards,
+  .st-secondary-cards {
+    grid-template-columns: 1fr;
+  }
+  .st-header {
+    padding: 0 16px 16px;
+  }
+  .st-main-cards,
+  .st-charts-grid,
+  .st-secondary-cards {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .st-metric__value {
+    font-size: 26px;
+  }
+  .ch-bar-chart {
+    height: 160px;
+  }
+}

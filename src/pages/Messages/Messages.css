@@ -1,0 +1,102 @@
+.msg-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 20px;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .msg-layout { grid-template-columns: 1fr; }
+}
+
+.msg-compose,
+.msg-recipients {
+  align-self: start;
+}
+
+.compose-form {
+  padding: 20px 30px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.send-btn {
+  width: 100%;
+}
+
+.sent-history {
+  border-top: 1px solid var(--border);
+  padding: 20px 30px;
+}
+
+.sent-history h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.sent-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sent-item:last-child { border-bottom: none; }
+
+.sent-subject {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.sent-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.recipients-list {
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.recipient-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 30px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.recipient-row:hover {
+  background: var(--bg-hover);
+}
+
+.recipient-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.recipient-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recipient-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.recipient-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

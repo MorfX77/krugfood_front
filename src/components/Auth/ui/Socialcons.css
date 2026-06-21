@@ -1,0 +1,62 @@
+.social-buttons-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.social-icons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.social-icon-link {
+  display: flex;
+  height: 56px;
+  width: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid #e5e7eb;
+  background-color: white;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icon-link:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.social-icon-link.google:hover {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+}
+
+.social-icon-link.vk:hover {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.social-icon-link.telegram:hover {
+  border-color: #0ea5e9;
+  background-color: #f0f9ff;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+}
+
+.social-icon-image {
+  height: 28px;
+  width: 28px;
+  transition: transform 0.3s ease;
+}
+
+.social-icon-link:hover .social-icon-image {
+  transform: scale(1.1);
+}
